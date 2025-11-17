@@ -860,6 +860,7 @@
                     const name = getColumnValue(posmRow, 'Наименование', 'наименование');
                     const size = getColumnValue(posmRow, 'Размер', 'размер');
                     const weight = getColumnValue(posmRow, 'Вес', 'вес');
+                    const quantity = getColumnValue(posmRow, 'Кол-во', 'кол-во') || 1;
                     if (!raceNumber) return;
                     let internalSequence = 4;
                     if (sequence && !isNaN(parseInt(sequence))) {
@@ -884,7 +885,7 @@
                         storeNumber: storeNumber || '',
                         brand: `${brandName || regionDelivery || ''} POSM`,
                         place: '',
-                        quantity: 1,
+                        quantity: quantity,
                         brandSequence: brandSequence,
                         internalSequence: internalSequence,
                         internalSequenceText: getInternalSequenceText(internalSequence),
